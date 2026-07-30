@@ -11,9 +11,8 @@ export function buildWhatsAppUrl({
   productName,
   price,
 }: BuildWhatsAppUrlOptions): string {
-  const normalizedNumber = String(number || "")
-    .replace(/[^\d+]/g, "")
-    .replace(/^00/, "+");
+  // wa.me expects digits only (country code, no + or spaces)
+  const normalizedNumber = String(number || "").replace(/\D/g, "");
 
   const message = template
     .replace(/\{product_name\}/gi, productName)

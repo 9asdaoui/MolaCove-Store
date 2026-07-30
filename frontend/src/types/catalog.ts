@@ -1,3 +1,8 @@
+export type StockStatus = "in_stock" | "low_stock" | "out_of_stock";
+
+/** Pydantic Decimal fields serialize as JSON strings. */
+export type Money = string | number;
+
 export interface CategoryRead {
   id: number;
   slug: string;
@@ -60,9 +65,9 @@ export interface ProductListItem {
   id: number;
   name: string;
   slug: string;
-  price: number;
-  compare_at_price?: number | null;
-  stock_status: string;
+  price: Money;
+  compare_at_price?: Money | null;
+  stock_status: StockStatus | string;
   primary_image_thumbnail?: string | null;
 }
 
@@ -72,9 +77,9 @@ export interface ProductDetail {
   slug: string;
   sku?: string | null;
   description?: string | null;
-  price: number;
-  compare_at_price?: number | null;
-  stock_status: string;
+  price: Money;
+  compare_at_price?: Money | null;
+  stock_status: StockStatus | string;
   stock_quantity?: number | null;
   is_featured: boolean;
   is_active: boolean;
@@ -105,12 +110,12 @@ export interface StoreSettingsRead {
   tiktok_url?: string | null;
   address_text?: string | null;
   city?: string | null;
-  latitude?: number | null;
-  longitude?: number | null;
+  latitude?: Money | null;
+  longitude?: Money | null;
   google_maps_url?: string | null;
   delivery_policy_text?: string | null;
-  delivery_fee_default?: number | null;
-  free_delivery_threshold?: number | null;
+  delivery_fee_default?: Money | null;
+  free_delivery_threshold?: Money | null;
   currency_code: string;
   opening_hours?: Record<string, unknown> | null;
   logo_path?: string | null;

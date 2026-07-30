@@ -11,14 +11,16 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, storeSettings }: ProductCardProps) {
+  const imageUrl = buildImageUrl(product.primary_image_thumbnail);
+
   return (
     <article className="product-card">
       <Link href={`/products/${product.slug}`} className="product-card__media">
-        <img
-          src={buildImageUrl(product.primary_image_thumbnail)}
-          alt={product.name}
-          className="product-card__image"
-        />
+        {imageUrl ? (
+          <img src={imageUrl} alt={product.name} className="product-card__image" />
+        ) : (
+          <div className="product-card__image product-card__image--empty" aria-hidden="true" />
+        )}
       </Link>
       <div className="product-card__body">
         <div className="product-card__intro">

@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -16,6 +20,12 @@
   --cove-success: #4C7A5E;
   --cove-warning: #D9A62E;
   --cove-error: #B23A2E;
+
+  --font-display: 'Parisienne', cursive;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -85,6 +95,7 @@ button {
   padding: 1rem 1.25rem;
   background: var(--cove-cream);
   border: 1px solid rgba(139, 106, 79, 0.18);
+  border-bottom: 1px solid rgba(201, 151, 90, 0.4);
 }
 
 .site-brand {
@@ -196,7 +207,8 @@ button {
 }
 
 .category-avatar.active .category-avatar__ring {
-  background: linear-gradient(135deg, rgba(201, 151, 90, 0.95), rgba(110, 31, 44, 0.92));
+  background: linear-gradient(135deg, #EAD2D3, #C9975A);
+  transition: background 300ms ease, opacity 300ms ease;
 }
 
 .category-avatar__image {
@@ -205,6 +217,11 @@ button {
   object-fit: cover;
   border-radius: 50%;
   border: 2px solid var(--cove-cream);
+  background: var(--cove-blush);
+}
+
+.category-avatar__image--empty {
+  display: block;
 }
 
 .category-avatar__label {
@@ -225,7 +242,7 @@ button {
 .feature-frame__ring {
   padding: 0.35rem;
   border-radius: 1.35rem;
-  background: linear-gradient(135deg, rgba(201, 151, 90, 0.95), rgba(110, 31, 44, 0.92));
+  background: linear-gradient(135deg, #EAD2D3, #C9975A);
 }
 
 .feature-frame__media {
@@ -237,6 +254,11 @@ button {
 .feature-frame__image {
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  background: var(--cove-blush);
+}
+
+.feature-frame__image--empty {
+  width: 100%;
 }
 
 .feature-frame__copy {
@@ -267,6 +289,11 @@ button {
 .product-card__image {
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  background: var(--cove-blush);
+}
+
+.product-card__image--empty {
+  width: 100%;
 }
 
 .product-card__body {
@@ -283,8 +310,9 @@ button {
 }
 
 .product-card__title {
+  font-family: var(--font-body), sans-serif;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--cove-ink);
 }
 
@@ -392,6 +420,11 @@ button {
 .gallery__image {
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  background: var(--cove-blush);
+}
+
+.gallery__image--empty {
+  width: 100%;
 }
 
 .gallery__actions {
@@ -489,9 +522,9 @@ button {
 }
 
 .empty-state-title {
-  font-family: var(--font-heading), serif;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: var(--font-display), cursive;
+  font-size: 1.5rem;
+  font-weight: 400;
   color: var(--cove-burgundy);
 }
 

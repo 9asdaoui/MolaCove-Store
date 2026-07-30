@@ -11,20 +11,25 @@ export default function FeaturedProductFrame({ product }: FeaturedProductFramePr
   if (!product) {
     return (
       <div className="feature-frame">
-        <EmptyState title="Les nouveautés arrivent bientôt ✨" description="Revenez vite pour découvrir la prochaine collection." />
+        <EmptyState
+          title="Les nouveautés arrivent bientôt ✨"
+          description="Revenez vite pour découvrir la prochaine collection."
+        />
       </div>
     );
   }
+
+  const imageUrl = buildImageUrl(product.primary_image_thumbnail);
 
   return (
     <div className="feature-frame">
       <div className="feature-frame__ring">
         <Link href={`/products/${product.slug}`} className="feature-frame__media">
-          <img
-            src={buildImageUrl(product.primary_image_thumbnail)}
-            alt={product.name}
-            className="feature-frame__image"
-          />
+          {imageUrl ? (
+            <img src={imageUrl} alt={product.name} className="feature-frame__image" />
+          ) : (
+            <div className="feature-frame__image feature-frame__image--empty" aria-hidden="true" />
+          )}
         </Link>
       </div>
       <div className="feature-frame__copy">

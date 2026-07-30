@@ -17,15 +17,24 @@ export default function ProductImageGallery({ product }: ProductImageGalleryProp
   }
 
   const currentImage = images[activeIndex];
+  const imageUrl = buildImageUrl(currentImage?.medium_path);
 
   return (
     <div className="gallery">
       <div className="gallery__stage">
-        <img src={buildImageUrl(currentImage?.medium_path)} alt={product.name} className="gallery__image" />
+        {imageUrl ? (
+          <img src={imageUrl} alt={product.name} className="gallery__image" />
+        ) : (
+          <div className="gallery__image gallery__image--empty" aria-hidden="true" />
+        )}
       </div>
       {images.length > 1 ? (
         <div className="gallery__actions">
-          <button type="button" className="icon-button" onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1))}>
+          <button
+            type="button"
+            className="icon-button"
+            onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1))}
+          >
             ←
           </button>
           <div className="gallery__dots">
@@ -39,7 +48,11 @@ export default function ProductImageGallery({ product }: ProductImageGalleryProp
               />
             ))}
           </div>
-          <button type="button" className="icon-button" onClick={() => setActiveIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0))}>
+          <button
+            type="button"
+            className="icon-button"
+            onClick={() => setActiveIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0))}
+          >
             →
           </button>
         </div>

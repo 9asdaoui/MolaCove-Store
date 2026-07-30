@@ -1,22 +1,30 @@
-import type { ProductListItem } from "@/types/catalog";
+import type { Money } from "@/types/catalog";
 
 interface PriceTagProps {
-  price: ProductListItem["price"];
-  compareAtPrice?: ProductListItem["compare_at_price"];
+  price: Money;
+  compareAtPrice?: Money | null;
 }
 
-function formatPrice(value: number) {
+function toNumber(value: Money): number {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function formatPrice(value: Money) {
   return `${new Intl.NumberFormat("fr-MA", {
     maximumFractionDigits: 0,
-  }).format(value)} DH`;
+  }).format(toNumber(value))} DH`;
 }
 
 export default function PriceTag({ price, compareAtPrice }: PriceTagProps) {
+  const priceNum = toNumber(price);
+  const compareNum = compareAtPrice != null ? toNumber(compareAtPrice) : null;
+
   return (
     <div className="price-tag" aria-label={`Prix ${formatPrice(price)}`}>
       <span className="price-current">{formatPrice(price)}</span>
-      {compareAtPrice && compareAtPrice > price ? (
-        <span className="price-compare">{formatPrice(compareAtPrice)}</span>
+      {compareNum != null && compareNum > priceNum ? (
+        <span className="price-compare">{formatPrice(compareAtPrice!)}</span>
       ) : null}
     </div>
   );

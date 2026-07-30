@@ -6,36 +6,67 @@ interface FooterProps {
 }
 
 export default function Footer({ storeSettings }: FooterProps) {
-  const instagramUrl = storeSettings?.instagram_url ??
-    (storeSettings?.instagram_handle ? `https://www.instagram.com/${storeSettings.instagram_handle.replace(/^@/, "")}` : "#");
+  const whatsappNumber = storeSettings?.whatsapp_number?.trim() || null;
+  const instagramHandle = storeSettings?.instagram_handle?.trim() || null;
+  const instagramUrl =
+    storeSettings?.instagram_url ??
+    (instagramHandle
+      ? `https://www.instagram.com/${instagramHandle.replace(/^@/, "")}`
+      : null);
+  const addressText = storeSettings?.address_text?.trim() || null;
+  const googleMapsUrl = storeSettings?.google_maps_url?.trim() || null;
+  const deliveryPolicy = storeSettings?.delivery_policy_text?.trim() || null;
+
+  const hasAny =
+    whatsappNumber || instagramUrl || addressText || googleMapsUrl || deliveryPolicy;
+
+  if (!hasAny) {
+    return null;
+  }
 
   return (
     <footer className="site-footer">
-      <div className="site-footer__block">
-        <p className="site-footer__label">WhatsApp</p>
-        <a href={`https://wa.me/${(storeSettings?.whatsapp_number ?? "").replace(/[^\d+]/g, "")}`} className="link-inline">
-          {storeSettings?.whatsapp_number ?? "À venir"}
-        </a>
-      </div>
-      <div className="site-footer__block">
-        <p className="site-footer__label">Instagram</p>
-        <a href={instagramUrl} target="_blank" rel="noreferrer" className="link-inline">
-          {storeSettings?.instagram_handle ?? "@molacove"}
-        </a>
-      </div>
-      <div className="site-footer__block">
-        <p className="site-footer__label">Adresse</p>
-        <p>{storeSettings?.address_text ?? "Salé, Maroc"}</p>
-        {storeSettings?.google_maps_url ? (
-          <Link href={storeSettings.google_maps_url} className="link-inline">
-            Voir sur Google Maps
-          </Link>
-        ) : null}
-      </div>
-      <div className="site-footer__block">
-        <p className="site-footer__label">Livraison</p>
-        <p>{storeSettings?.delivery_policy_text ?? "Livraison sur mesure, à confirmer sur WhatsApp."}</p>
-      </div>
+      {whatsappNumber ? (
+        <div className="site-footer__block">
+          <p className="site-footer__label">WhatsApp</p>
+          <a
+            href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
+            className="link-inline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {whatsappNumber}
+          </a>
+        </div>
+      ) : null}
+
+      {instagramUrl ? (
+        <div className="site-footer__block">
+          <p className="site-footer__label">Instagram</p>
+          <a href={instagramUrl} target="_blank" rel="noreferrer" className="link-inline">
+            {instagramHandle ?? "Instagram"}
+          </a>
+        </div>
+      ) : null}
+
+      {addressText || googleMapsUrl ? (
+        <div className="site-footer__block">
+          <p className="site-footer__label">Adresse</p>
+          {addressText ? <p>{addressText}</p> : null}
+          {googleMapsUrl ? (
+            <Link href={googleMapsUrl} className="link-inline" target="_blank" rel="noreferrer">
+              Voir sur Google Maps
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+
+      {deliveryPolicy ? (
+        <div className="site-footer__block">
+          <p className="site-footer__label">Livraison</p>
+          <p>{deliveryPolicy}</p>
+        </div>
+      ) : null}
     </footer>
   );
 }

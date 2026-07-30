@@ -18,20 +18,21 @@ export function getApiBaseUrl() {
   return BASE_URL;
 }
 
-export function buildImageUrl(path?: string | null): string {
+export function buildImageUrl(path?: string | null): string | null {
   if (!path) {
-    return "/placeholder.png";
+    return null;
   }
 
   if (/^https?:\/\//i.test(path)) {
     return path;
   }
 
-  if (path.startsWith("/")) {
-    return `${BASE_URL}${path}`;
+  const normalized = path.replace(/^\/+/, "");
+  if (normalized.startsWith("uploads/")) {
+    return `${BASE_URL}/${normalized}`;
   }
 
-  return `${BASE_URL}/${path}`;
+  return `${BASE_URL}/uploads/${normalized}`;
 }
 
 async function request<T>(
